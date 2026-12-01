@@ -10,6 +10,7 @@ import { useRoles, useSessionUser } from "@/hooks/useSession";
 const NAV = [
   { to: "/parcours", label: { fr: "Parcours", en: "Journey" } },
   { to: "/lecons", label: { fr: "Leçons", en: "Lessons" } },
+  { to: "/bible", label: { fr: "Bible", en: "Bible" } },
   { to: "/etude", label: { fr: "Étude", en: "Study" } },
   { to: "/journal", label: { fr: "Journal", en: "Journal" } },
   { to: "/mentor", label: { fr: "Mentor", en: "Mentor" } },
@@ -58,11 +59,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-ribbon/25 bg-paper/95 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center justify-between">
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} className="flex-1">
+            <Link key={item.to} to={item.to} className="min-w-0 flex-1">
               {({ isActive }) => (
                 <span
                   className={[
-                    "mx-auto flex w-fit flex-col items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors",
+                    "mx-auto flex w-fit max-w-full flex-col items-center gap-1 rounded-lg px-1 py-1.5 transition-colors",
                     isActive ? "bg-ribbon text-paper shadow-[0_0_18px_-4px_var(--ribbon)]" : "text-clay",
                   ].join(" ")}
                 >

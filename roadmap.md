@@ -26,3 +26,6 @@
 - [ ] Exercise new email/Google account creation and guest transfer. Blocked: real sign-in delivery requires sender-domain setup and a new account.
 - [ ] Exercise destructive account edit/delete flows. Blocked: requires a disposable verified account; current session is the owner's real account.
 - [ ] Confirm provider processing locations and backup/log retention for final privacy disclosures. Blocked by provider details.
+## Bible reading tab
+- [x] Add a mobile Bible reader with all 66 books, chapter selection, Louis Segond in French and King James in English.
+- [x] Verify real chapters, language switching and chapter navigation on desktop and phone; five reader tests passed.

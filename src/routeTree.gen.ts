@@ -17,6 +17,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBaptemeRouteImport } from './routes/_authenticated/bapteme'
+import { Route as AuthenticatedBibleRouteImport } from './routes/_authenticated/bible'
 import { Route as AuthenticatedEtudeRouteImport } from './routes/_authenticated/etude'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedMentorRouteImport } from './routes/_authenticated/mentor'
@@ -62,6 +63,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const AuthenticatedBaptemeRoute = AuthenticatedBaptemeRouteImport.update({
   id: '/bapteme',
   path: '/bapteme',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBibleRoute = AuthenticatedBibleRouteImport.update({
+  id: '/bible',
+  path: '/bible',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedEtudeRoute = AuthenticatedEtudeRouteImport.update({
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/bapteme': typeof AuthenticatedBaptemeRoute
+  '/bible': typeof AuthenticatedBibleRoute
   '/etude': typeof AuthenticatedEtudeRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/bapteme': typeof AuthenticatedBaptemeRoute
+  '/bible': typeof AuthenticatedBibleRoute
   '/etude': typeof AuthenticatedEtudeRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/bapteme': typeof AuthenticatedBaptemeRoute
+  '/_authenticated/bible': typeof AuthenticatedBibleRoute
   '/_authenticated/etude': typeof AuthenticatedEtudeRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/mentor': typeof AuthenticatedMentorRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/admin'
     | '/bapteme'
+    | '/bible'
     | '/etude'
     | '/journal'
     | '/mentor'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/admin'
     | '/bapteme'
+    | '/bible'
     | '/etude'
     | '/journal'
     | '/mentor'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/_authenticated/admin'
     | '/_authenticated/bapteme'
+    | '/_authenticated/bible'
     | '/_authenticated/etude'
     | '/_authenticated/journal'
     | '/_authenticated/mentor'
@@ -271,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBaptemeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/bible': {
+      id: '/_authenticated/bible'
+      path: '/bible'
+      fullPath: '/bible'
+      preLoaderRoute: typeof AuthenticatedBibleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/etude': {
       id: '/_authenticated/etude'
       path: '/etude'
@@ -326,6 +345,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedBaptemeRoute: typeof AuthenticatedBaptemeRoute
+  AuthenticatedBibleRoute: typeof AuthenticatedBibleRoute
   AuthenticatedEtudeRoute: typeof AuthenticatedEtudeRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedMentorRoute: typeof AuthenticatedMentorRoute
@@ -338,6 +358,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedBaptemeRoute: AuthenticatedBaptemeRoute,
+  AuthenticatedBibleRoute: AuthenticatedBibleRoute,
   AuthenticatedEtudeRoute: AuthenticatedEtudeRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedMentorRoute: AuthenticatedMentorRoute,
