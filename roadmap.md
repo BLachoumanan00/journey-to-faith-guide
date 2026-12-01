@@ -29,3 +29,8 @@
 ## Bible reading tab
 - [x] Add a mobile Bible reader with all 66 books, chapter selection, Louis Segond in French and King James in English.
 - [x] Verify real chapters, language switching and chapter navigation on desktop and phone; five reader tests passed.
+
+## Lesson explanations and mentor communication
+- [ ] Move full explanations before questions.
+- [ ] Give linked mentors read-only student lesson progress and answers, with lesson-specific conversations.
+- [ ] Verify two-way communication, access isolation and mobile presentation.

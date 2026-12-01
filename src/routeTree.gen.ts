@@ -25,6 +25,7 @@ import { Route as AuthenticatedParcoursRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedLeconsIndexRouteImport } from './routes/_authenticated/lecons.index'
 import { Route as AuthenticatedLeconsPositionRouteImport } from './routes/_authenticated/lecons.$position'
+import { Route as AuthenticatedMentorElevesStudentIdLeconsPositionRouteImport } from './routes/_authenticated/mentor_.eleves.$studentId.lecons.$position'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -107,6 +108,12 @@ const AuthenticatedLeconsPositionRoute =
     path: '/lecons/$position',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMentorElevesStudentIdLeconsPositionRoute =
+  AuthenticatedMentorElevesStudentIdLeconsPositionRouteImport.update({
+    id: '/mentor_/eleves/$studentId/lecons/$position',
+    path: '/mentor/eleves/$studentId/lecons/$position',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof AuthenticatedProfilRoute
   '/lecons/$position': typeof AuthenticatedLeconsPositionRoute
   '/lecons/': typeof AuthenticatedLeconsIndexRoute
+  '/mentor/eleves/$studentId/lecons/$position': typeof AuthenticatedMentorElevesStudentIdLeconsPositionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,6 +149,7 @@ export interface FileRoutesByTo {
   '/profil': typeof AuthenticatedProfilRoute
   '/lecons/$position': typeof AuthenticatedLeconsPositionRoute
   '/lecons': typeof AuthenticatedLeconsIndexRoute
+  '/mentor/eleves/$studentId/lecons/$position': typeof AuthenticatedMentorElevesStudentIdLeconsPositionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,6 +169,7 @@ export interface FileRoutesById {
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/lecons/$position': typeof AuthenticatedLeconsPositionRoute
   '/_authenticated/lecons/': typeof AuthenticatedLeconsIndexRoute
+  '/_authenticated/mentor_/eleves/$studentId/lecons/$position': typeof AuthenticatedMentorElevesStudentIdLeconsPositionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/lecons/$position'
     | '/lecons/'
+    | '/mentor/eleves/$studentId/lecons/$position'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/lecons/$position'
     | '/lecons'
+    | '/mentor/eleves/$studentId/lecons/$position'
   id:
     | '__root__'
     | '/'
@@ -214,6 +226,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profil'
     | '/_authenticated/lecons/$position'
     | '/_authenticated/lecons/'
+    | '/_authenticated/mentor_/eleves/$studentId/lecons/$position'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLeconsPositionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mentor_/eleves/$studentId/lecons/$position': {
+      id: '/_authenticated/mentor_/eleves/$studentId/lecons/$position'
+      path: '/mentor/eleves/$studentId/lecons/$position'
+      fullPath: '/mentor/eleves/$studentId/lecons/$position'
+      preLoaderRoute: typeof AuthenticatedMentorElevesStudentIdLeconsPositionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -353,6 +373,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedLeconsPositionRoute: typeof AuthenticatedLeconsPositionRoute
   AuthenticatedLeconsIndexRoute: typeof AuthenticatedLeconsIndexRoute
+  AuthenticatedMentorElevesStudentIdLeconsPositionRoute: typeof AuthenticatedMentorElevesStudentIdLeconsPositionRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -366,6 +387,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedLeconsPositionRoute: AuthenticatedLeconsPositionRoute,
   AuthenticatedLeconsIndexRoute: AuthenticatedLeconsIndexRoute,
+  AuthenticatedMentorElevesStudentIdLeconsPositionRoute:
+    AuthenticatedMentorElevesStudentIdLeconsPositionRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -6,17 +6,18 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { pageMeta } from "@/lib/page-meta";
 import { VerseChip } from "@/components/VerseChip";
+import { LessonExplanation } from "@/components/LessonExplanation";
+import { MentorConversation } from "@/components/MentorConversation";
+import { useMentorLinks } from "@/hooks/useMentorLinks";
 import { LessonAsk } from "@/components/LessonAsk";
 import { useLang } from "@/lib/i18n";
 import { useSessionUser } from "@/hooks/useSession";
-import { supabase } from "@/integrations/supabase/client";
 import {
   fetchAnswers,
   fetchLessons,
   fetchProgress,
   fetchQuestions,
   lessonIntro,
-  lessonExplanation,
   lessonTakeaway,
   lessonTitle,
   questionOptions,
@@ -37,30 +38,30 @@ function LessonPage() {
   const { lang, t } = useLang();
   const { user } = useSessionUser();
   const qc = useQueryClient();
+  const mentorLinks = useMentorLinks(user?.id);
 
   const lessons = useQuery({ queryKey: ["lessons"], queryFn: fetchLessons });
   const lesson = (lessons.data ?? []).find((l) => l.position === Number(position));
 
   const questions = useQuery({
     queryKey: ["questions", lesson?.id],
-    queryFn: () => fetchQuestions(lesson!.id),
+    queryFn: () => { if (!lesson) throw new Error("Lesson unavailable"); return fetchQuestions(lesson.id); },
     enabled: Boolean(lesson?.id),
   });
 
   const answers = useQuery({
     queryKey: ["answers", user?.id, lesson?.id],
-    queryFn: () => fetchAnswers(user!.id, lesson!.id),
+    queryFn: () => { if (!user || !lesson) throw new Error("Lesson unavailable"); return fetchAnswers(user.id, lesson.id); },
     enabled: Boolean(user?.id && lesson?.id),
   });
 
   const progress = useQuery({
     queryKey: ["progress", user?.id],
-    queryFn: () => fetchProgress(user!.id),
+    queryFn: () => { if (!user) throw new Error("Sign in required"); return fetchProgress(user.id); },
     enabled: Boolean(user?.id),
   });
 
   const [picked, setPicked] = useState<Record<string, number>>({});
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (!answers.data) return;
@@ -83,7 +84,7 @@ function LessonPage() {
 
   const save = useMutation({
     mutationFn: (input: { questionId: string; text: string; choiceIndex: number }) =>
-      saveAnswer({ userId: user!.id, lessonId: lesson!.id, ...input }),
+      { if (!user || !lesson) throw new Error("Lesson unavailable"); return saveAnswer({ userId: user.id, lessonId: lesson.id, ...input }); },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["answers", user?.id, lesson?.id] });
     },
@@ -92,28 +93,11 @@ function LessonPage() {
 
 
   const complete = useMutation({
-    mutationFn: () => setProgress({ userId: user!.id, lessonId: lesson!.id, status: "completed" }),
+    mutationFn: () => { if (!user || !lesson) throw new Error("Lesson unavailable"); return setProgress({ userId: user.id, lessonId: lesson.id, status: "completed" }); },
     onSuccess: () => {
       toast.success(t("lessonDone"));
       qc.invalidateQueries({ queryKey: ["progress", user?.id] });
     },
-  });
-
-  const ask = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.from("lesson_messages").insert({
-        seeker_id: user!.id,
-        author_id: user!.id,
-        lesson_id: lesson!.id,
-        body: message.trim(),
-      });
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      setMessage("");
-      toast.success(lang === "fr" ? "Message envoyé à votre mentor." : "Message sent to your mentor.");
-    },
-    onError: () => toast.error(t("noMentor")),
   });
 
   if (!lesson) {
@@ -138,6 +122,8 @@ function LessonPage() {
       </span>
       <h2 className="mt-2 font-serif text-3xl font-medium leading-tight">{lessonTitle(lesson, lang)}</h2>
       <p className="mt-4 text-base leading-relaxed text-clay">{lessonIntro(lesson, lang)}</p>
+
+      <LessonExplanation lesson={lesson} />
 
       <div className="mt-10 space-y-10">
         {qs.map((q, i) => {
@@ -220,19 +206,6 @@ function LessonPage() {
         </div>
       ) : null}
 
-      {lessonExplanation(lesson, lang) ? (
-        <div className="mt-6 rounded-xl border border-border bg-card p-5">
-          <span className="eyebrow">{t("explanation")}</span>
-          {lessonExplanation(lesson, lang)
-            .split(/\n+/)
-            .map((paragraph, i) => (
-              <p key={i} className="mt-3 text-base leading-relaxed text-ink/90">
-                {paragraph}
-              </p>
-            ))}
-        </div>
-      ) : null}
-
       <LessonAsk lesson={lesson} questions={qs} lang={lang} />
 
       <div className="mt-10 border-t border-border pt-6">
@@ -255,23 +228,9 @@ function LessonPage() {
         )}
       </div>
 
-      <div className="mt-10 border-t border-border pt-6">
-        <span className="eyebrow">{t("askMentor")}</span>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          rows={3}
-          className="mt-3 w-full resize-none rounded-lg border border-border bg-card px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring/30"
-        />
-        <button
-          type="button"
-          disabled={!message.trim() || ask.isPending}
-          onClick={() => ask.mutate()}
-          className="mt-3 rounded-lg border border-border px-4 py-2 text-sm font-medium disabled:opacity-40"
-        >
-          {t("send")}
-        </button>
-      </div>
+      {user && mentorLinks.data?.some((link) => link.seeker_id === user.id) ? (
+        <MentorConversation key={`${user.id}-${lesson.id}`} userId={user.id} studentId={user.id} lessonId={lesson.id} />
+      ) : <div className="mt-8 border-t border-border pt-6"><p className="text-sm text-clay">{mentorLinks.isError ? (lang === "fr" ? "Échanges indisponibles pour le moment." : "Conversation currently unavailable.") : t("noMentor")}</p><Link to="/mentor" className="mt-2 inline-block text-sm text-ribbon">{t("mentor")} →</Link></div>}
 
       <div className="mt-10 flex justify-between border-t border-border pt-6 text-sm text-clay">
         {lesson.position > 1 ? (

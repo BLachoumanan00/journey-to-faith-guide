@@ -16,3 +16,5 @@
 - Admin contact reads require authenticated server-side role checks before privileged decryption; bulk announcement lists require separate optional consent so registration never implies permission to broadcast.
 - Android build instructions live on a public content route with a downloadable guide; setup must stay accessible without an account and must not promise untested offline lesson access.
 - The Bible reader uses the canonical study-book order for Bolls chapter IDs and a language-keyed public-text query cache; strip Strong's annotations before displaying KJV text so lexical metadata never appears as scripture.
+
+- Mentor review uses a separate read-only route and the existing ownership/link RLS, never student write handlers; shared conversations are scoped by student and lesson, refreshed every five seconds, and retain drafts after failed sends.
