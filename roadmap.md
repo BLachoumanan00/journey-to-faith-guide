@@ -31,6 +31,6 @@
 - [x] Verify real chapters, language switching and chapter navigation on desktop and phone; five reader tests passed.
 
 ## Lesson explanations and mentor communication
-- [ ] Move full explanations before questions.
-- [ ] Give linked mentors read-only student lesson progress and answers, with lesson-specific conversations.
-- [ ] Verify two-way communication, access isolation and mobile presentation.
+- [x] Move full explanations before questions in both languages.
+- [x] Give linked mentors read-only student lesson progress and answers, with lesson-specific conversations.
+- [x] Verify two-way lesson/general communication, automatic refresh, failed-send retry, linked-only access, read-only answers and mobile presentation using a temporary student; test data removed.
