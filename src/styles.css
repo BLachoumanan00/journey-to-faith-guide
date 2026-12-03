@@ -120,3 +120,25 @@
   text-transform: uppercase;
   color: var(--clay);
 }
+
+/* Day mode: warm parchment surfaces, navy ink, deeper gold for contrast. */
+:root.day {
+  --paper: oklch(0.97 0.018 85);
+  --ink: oklch(0.24 0.06 262);
+  --sand: oklch(0.91 0.03 85);
+  --clay: oklch(0.46 0.04 255);
+  --ribbon: oklch(0.6 0.13 75);
+  --card: oklch(0.99 0.01 85);
+  --popover: oklch(0.99 0.01 85);
+  --muted: oklch(0.93 0.02 85);
+  --primary-foreground: oklch(0.99 0.01 85);
+  --accent-foreground: oklch(0.99 0.01 85);
+  --destructive-foreground: oklch(0.99 0.01 85);
+  --border: oklch(0.5 0.08 75 / 22%);
+  --input: oklch(0.5 0.08 75 / 30%);
+  --sidebar-border: oklch(0.5 0.08 75 / 22%);
+}
+:root.day body {
+  background: radial-gradient(ellipse at top, oklch(0.99 0.02 85), var(--color-background) 60%) fixed;
+  background-color: var(--color-background);
+}

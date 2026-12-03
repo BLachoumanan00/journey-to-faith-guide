@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
-import { ShieldCheck } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Moon, ShieldCheck, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { useLang } from "@/lib/i18n";
@@ -20,6 +20,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { lang, setLang, t } = useLang();
   const { user } = useSessionUser();
   const roles = useRoles(user?.id);
+  const [day, setDay] = useState(false);
+  useEffect(() => { setDay(localStorage.getItem("theme") === "day"); }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("day", day);
+    localStorage.setItem("theme", day ? "day" : "night");
+  }, [day]);
 
   return (
     <div className="min-h-screen text-ink">
@@ -31,6 +37,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           <h1 className="mt-1 font-serif text-3xl font-medium leading-tight">{t("appName")}</h1>
           </span>
         </Link>
+        <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setDay(!day)}
+          aria-label={day ? (lang === "fr" ? "Mode nuit" : "Night mode") : (lang === "fr" ? "Mode jour" : "Day mode")}
+          className="rounded-lg border border-ribbon/40 p-1.5 text-ribbon"
+        >
+          {day ? <Moon className="size-4" /> : <Sun className="size-4" />}
+        </button>
         <button
           type="button"
           onClick={() => setLang(lang === "fr" ? "en" : "fr")}
@@ -38,6 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           {lang === "fr" ? "FR / EN" : "EN / FR"}
         </button>
+        </div>
       </header>
 
       {roles.data?.includes("admin") && (
