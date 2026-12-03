@@ -121,24 +121,24 @@
   color: var(--clay);
 }
 
-/* Day mode: warm parchment surfaces, navy ink, deeper gold for contrast. */
+/* Day mode: light sky-blue surfaces, navy ink, deeper gold accents for contrast. */
 :root.day {
-  --paper: oklch(0.97 0.018 85);
-  --ink: oklch(0.24 0.06 262);
-  --sand: oklch(0.91 0.03 85);
-  --clay: oklch(0.46 0.04 255);
-  --ribbon: oklch(0.6 0.13 75);
-  --card: oklch(0.99 0.01 85);
-  --popover: oklch(0.99 0.01 85);
-  --muted: oklch(0.93 0.02 85);
-  --primary-foreground: oklch(0.99 0.01 85);
-  --accent-foreground: oklch(0.99 0.01 85);
-  --destructive-foreground: oklch(0.99 0.01 85);
-  --border: oklch(0.5 0.08 75 / 22%);
-  --input: oklch(0.5 0.08 75 / 30%);
-  --sidebar-border: oklch(0.5 0.08 75 / 22%);
+  --paper: oklch(0.95 0.03 235);
+  --ink: oklch(0.25 0.07 262);
+  --sand: oklch(0.89 0.045 235);
+  --clay: oklch(0.45 0.05 255);
+  --ribbon: oklch(0.58 0.13 70);
+  --card: oklch(0.98 0.015 235);
+  --popover: oklch(0.98 0.015 235);
+  --muted: oklch(0.91 0.035 235);
+  --primary-foreground: oklch(0.99 0.01 235);
+  --accent-foreground: oklch(0.99 0.01 235);
+  --destructive-foreground: oklch(0.99 0.01 235);
+  --border: oklch(0.45 0.08 250 / 20%);
+  --input: oklch(0.45 0.08 250 / 28%);
+  --sidebar-border: oklch(0.45 0.08 250 / 20%);
 }
 :root.day body {
-  background: radial-gradient(ellipse at top, oklch(0.99 0.02 85), var(--color-background) 60%) fixed;
+  background: radial-gradient(ellipse at top, oklch(0.98 0.02 230), var(--color-background) 60%) fixed;
   background-color: var(--color-background);
 }

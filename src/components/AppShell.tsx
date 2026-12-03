@@ -20,12 +20,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { lang, setLang, t } = useLang();
   const { user } = useSessionUser();
   const roles = useRoles(user?.id);
-  const [day, setDay] = useState(false);
-  useEffect(() => { setDay(localStorage.getItem("theme") === "day"); }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle("day", day);
-    localStorage.setItem("theme", day ? "day" : "night");
-  }, [day]);
+  const [day, setDayState] = useState(false);
+  useEffect(() => { setDayState(document.documentElement.classList.contains("day")); }, []);
+  const setDay = (next: boolean) => {
+    setDayState(next);
+    document.documentElement.classList.toggle("day", next);
+    try { localStorage.setItem("theme", next ? "day" : "night"); } catch { /* storage unavailable */ }
+  };
 
   return (
     <div className="min-h-screen text-ink">
