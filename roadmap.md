@@ -34,3 +34,10 @@
 - [x] Move full explanations before questions in both languages.
 - [x] Give linked mentors read-only student lesson progress and answers, with lesson-specific conversations.
 - [x] Verify two-way lesson/general communication, automatic refresh, failed-send retry, linked-only access, read-only answers and mobile presentation using a temporary student; test data removed.
+
+## Mentor links, daily verse and study alarm
+- [ ] Let either a mentor or a linked student remove their connection, with confirmation and immediate access refresh.
+- [ ] Show a dated bilingual daily Bible verse on the public and signed-in home pages.
+- [ ] Add a per-device customizable study alarm with time, message, notification permission and sound.
+- [ ] Prepare native Android recurring notifications for alarms while the app is closed; a rebuilt APK and device permissions are required.
+- [ ] Test link/unlink rules, daily verse selection and alarm scheduling; verify the main flows on mobile.
