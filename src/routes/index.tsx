@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useLang } from "@/lib/i18n";
 import appIcon from "@/assets/app-icon.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { DailyVerse } from "@/components/DailyVerse";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,6 +66,8 @@ function Landing() {
             ? "Vingt-quatre leçons pour découvrir le message de Jésus, verset par verset. Vous répondez avec vos mots ; un mentor vous accompagne si vous le souhaitez."
             : "Twenty-four lessons to discover the message of Jesus, verse by verse. You answer in your own words; a mentor walks with you if you wish."}
         </p>
+
+        <div className="mt-8"><DailyVerse /></div>
 
         <ol className="mt-10 space-y-4 border-t border-border pt-6">
           {(fr

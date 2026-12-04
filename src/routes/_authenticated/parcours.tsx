@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 
 import { AppShell } from "@/components/AppShell";
+import { DailyVerse } from "@/components/DailyVerse";
 import { pageMeta } from "@/lib/page-meta";
 import { useLang } from "@/lib/i18n";
 import { useProfile, useSessionUser } from "@/hooks/useSession";
@@ -45,6 +46,8 @@ function Journey() {
           ? `Bonjour ${profile.data?.display_name ?? "Ami(e)"}, votre place est gardée.`
           : `Hello ${profile.data?.display_name ?? "friend"}, your place is kept.`}
       </p>
+
+      <div className="mt-8"><DailyVerse readerLink /></div>
 
       <div className="mt-8 border-t border-border pt-6">
         <span className="eyebrow">

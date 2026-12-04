@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
 import appIcon from "@/assets/app-icon.png.asset.json";
 import { useRoles, useSessionUser } from "@/hooks/useSession";
+import { useStudyReminder } from "@/hooks/useStudyReminder";
 
 const NAV = [
   { to: "/parcours", label: { fr: "Parcours", en: "Journey" } },
@@ -17,6 +18,7 @@ const NAV = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  useStudyReminder();
   const { lang, setLang, t } = useLang();
   const { user } = useSessionUser();
   const roles = useRoles(user?.id);
