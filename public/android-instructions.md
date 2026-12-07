@@ -49,13 +49,7 @@ Important : publiez l'application avant de créer l'.apk. Ouvrez-la une fois ave
 
 ## Alarme quotidienne lorsque l'application est fermée
 
-Après `npx cap add android`, ouvrez `android/app/src/main/AndroidManifest.xml` et ajoutez cette ligne dans l'élément `<manifest>`, au même niveau que les autres autorisations :
-
-```
-<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-```
-
-Créez ensuite un **nouvel APK** : le plugin de notifications est natif, donc publier seulement la version web ne suffit pas.
+Créez un **nouvel APK** avec cette version du projet : le plugin de notifications ajoute lui-même l'autorisation `SCHEDULE_EXACT_ALARM` au projet Android. Publier seulement la version web ne suffit pas pour ajouter l'alarme native.
 
 Sur le téléphone :
 1. Ouvrez **Mon compte → Alarme d'étude**.
