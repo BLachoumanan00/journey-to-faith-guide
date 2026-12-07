@@ -41,4 +41,10 @@
 - [x] Add a per-device customizable study alarm with time, message, notification permission and sound.
 - [x] Prepare native Android recurring notifications for alarms while the app is closed; a rebuilt APK and device permissions are required.
 - [x] Test link/unlink rules, daily verse selection and alarm scheduling; verify the main flows on mobile.
-- [ ] Verify closed-app sound and exact timing on a physical Android phone. Blocked: requires a rebuilt APK and the owner's device permissions; browser automation cannot exercise native alarms.
+- [ ] Verify closed-app sound and exact timing on a physical Android phone. Blocked: requires the owner's device and permissions; browser automation cannot exercise native alarms.
+
+## Phone installation, verse alarm and offline files
+- [ ] Build a downloadable Android APK with an audible French daily-verse alarm.
+- [ ] Schedule a full year of dated notifications so each alarm matches that day's French verse.
+- [ ] Add self-contained HTML downloads for every lesson and the selected Bible chapter.
+- [ ] Verify downloads, alarm content and the APK build; physical installation and closed-app sound remain device checks.
