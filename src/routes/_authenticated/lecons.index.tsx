@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 
 import { AppShell } from "@/components/AppShell";
+import { AllLessonsDownload } from "@/components/LessonDownloads";
 import { pageMeta } from "@/lib/page-meta";
 import { useLang } from "@/lib/i18n";
 import { useSessionUser } from "@/hooks/useSession";
@@ -29,6 +30,8 @@ function LessonList() {
     <AppShell>
       <span className="eyebrow">{t("lessons")}</span>
       {lessons.isPending ? <p className="mt-6 italic text-clay">{t("loading")}</p> : null}
+
+      <div className="mt-6"><AllLessonsDownload lessons={lessons.data ?? []} /></div>
 
       <ol className="mt-6 divide-y divide-border border-y border-border">
         {(lessons.data ?? []).map((l) => {

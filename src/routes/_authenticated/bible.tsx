@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { BookOpen, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, Download, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BOOKS } from "@/data/study/books";
 import { adjacentChapter, fetchBibleChapter, readerTranslation } from "@/lib/bible-reader";
+import { deliverFile } from "@/lib/download";
+import { buildBibleOfflineHtml } from "@/lib/offline-html";
 import { useLang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -32,6 +34,12 @@ function BiblePage() {
     if (!target) return;
     setSelection(target);
     window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  const downloadChapter = () => {
+    if (!chapter.data) return;
+    const filename = `bible-en-main-${book.id}-${selection.chapter}-${lang}.html`;
+    const html = buildBibleOfflineHtml({ bookName: book.name[lang], chapter: selection.chapter, verses: chapter.data, lang });
+    void deliverFile(new Blob([html], { type: "text/html;charset=utf-8" }), filename);
   };
   const navigation = (
     <div className="flex items-center justify-between gap-3">
@@ -65,6 +73,10 @@ function BiblePage() {
         </div>
       </div>
       <div className="mt-4">{navigation}</div>
+      <Button type="button" variant="outline" className="mt-4 w-full" onClick={downloadChapter} disabled={!chapter.data || chapter.isFetching}>
+        <Download />{lang === "fr" ? "Télécharger ce chapitre hors ligne" : "Download this chapter for offline use"}
+      </Button>
+      <p className="mt-2 text-center text-xs text-clay">{lang === "fr" ? "Le fichier HTML s’ouvre sans application ni connexion." : "The HTML file opens without the app or a connection."}</p>
       <article className="mt-7 min-h-64" aria-busy={chapter.isFetching}>
         <h3 className="mb-6 font-serif text-2xl text-ribbon">{book.name[lang]} {selection.chapter}</h3>
         {chapter.isPending ? <p role="status" className="text-clay">{t("loading")}</p> : chapter.isError ? <div role="alert" className="space-y-4">

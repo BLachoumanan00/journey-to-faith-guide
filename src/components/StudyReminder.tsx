@@ -62,6 +62,7 @@ export function StudyReminder() {
       if (native) {
         const status = await scheduleNativeReminderTest(normalizeReminderSettings(settings, fallback).message);
         if (status === "scheduled") toast.success(fr ? "Test dans 5 secondes. Vous pouvez fermer l’application." : "Test in 5 seconds. You may close the app.");
+        else if (status === "exact-permission-required") toast.error(fr ? "Autorisez aussi les alarmes exactes dans Android." : "Also allow exact alarms in Android.");
         else toast.error(fr ? "Autorisez d’abord les notifications Android." : "Allow Android notifications first.");
       } else {
         await requestWebNotificationPermission();
@@ -82,8 +83,8 @@ export function StudyReminder() {
       </div>
       <p className="mt-2 text-sm leading-relaxed text-clay">
         {fr
-          ? "Choisissez l’heure et le message du rappel sur cet appareil."
-          : "Choose the reminder time and message on this device."}
+          ? "Choisissez l’heure et votre message. La notification ajoute automatiquement le verset du jour en français."
+          : "Choose the time and your message. The notification automatically adds the day’s verse in French."}
       </p>
       <div className="mt-5 flex items-center justify-between gap-4">
         <label htmlFor="study-alarm-enabled" className="text-sm font-medium">{fr ? "Alarme quotidienne" : "Daily alarm"}</label>

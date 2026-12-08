@@ -71,7 +71,7 @@ export async function scheduleNativeReminderTest(message: string): Promise<Nativ
       largeBody: content.body,
       channelId: REMINDER_CHANNEL_ID,
       sound: "study_alarm",
-      schedule: { at, allowWhileIdle: true },
+      schedule: { at, allowWhileIdle: true, isExactNotification: true, isExactMandatory: true },
     }],
   });
   return "scheduled";

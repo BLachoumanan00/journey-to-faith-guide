@@ -1,60 +1,43 @@
-# Créer l'application Android (.apk) de Bible en Main
+# Bible en Main sur Android
 
-Il faut un ordinateur (Windows, Mac ou Linux). La durée dépend de l’installation des outils et du téléchargement des dépendances.
+## Installer l’APK sur un Samsung
 
-## 1. Préparer l'ordinateur
-- Installer **Node.js** (version LTS) : https://nodejs.org
-- Installer **Android Studio** (gratuit) : https://developer.android.com/studio
-- Installer **Git** : https://git-scm.com
+1. Ouvrez la page **Android** de Bible en Main sur le téléphone.
+2. Touchez **Télécharger l’APK**, puis ouvrez `bible-en-main.apk` depuis **Mes fichiers → Téléchargements**.
+3. Si Android le demande, autorisez temporairement l’installation depuis cette source.
+4. Ouvrez Bible en Main et connectez-vous. La première ouverture nécessite internet.
 
-## 2. Récupérer le code
-Dans Lovable, cliquer sur **GitHub → Connecter** pour envoyer le projet sur GitHub, puis sur l'ordinateur :
+Cet APK de développement est destiné à un test personnel. Il n’est pas signé pour Google Play.
 
-```
-git clone <adresse-de-votre-dépôt>
-cd <nom-du-dossier>
-npm install
-```
+## Alarme française avec le verset du jour
 
-## 3. Créer le projet Android
-```
-npx cap add android
-npx cap sync android
-npx cap open android
-```
-Android Studio s'ouvre avec le projet.
+L’application programme des notifications datées avec le même verset français que l’accueil. Le titre est « Bible en Main — Verset du jour » et le canal Android est « Alarme d’étude et verset du jour ». Votre message personnalisé précède le verset.
 
-## 4. Fabriquer le fichier .apk
-Dans Android Studio : menu **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-Quand c'est fini, cliquer sur **locate** : le fichier `app-debug.apk` est prêt.
-Copiez-le sur un téléphone Android et ouvrez-le pour l'installer
-(autoriser « sources inconnues » si le téléphone le demande).
+Sur un Samsung récent :
 
-## 5. Pour Google Play (facultatif)
-Menu **Build → Generate Signed Bundle / APK**, choisir **Android App Bundle**,
-créer une clé de signature (à conserver précieusement), puis envoyer le fichier
-`.aab` sur https://play.google.com/console (compte développeur : 25 $ une fois).
+1. Ouvrez **Paramètres → Applications → Bible en Main → Notifications** et autorisez les notifications. Vérifiez que le canal **Alarme d’étude et verset du jour** est sonore.
+2. Ouvrez **Paramètres → Applications → Accès spécial → Alarmes et rappels → Bible en Main** et autorisez les alarmes exactes.
+3. Ouvrez **Paramètres → Entretien de l’appareil et batterie → Batterie → Limites d’utilisation en arrière-plan → Applications jamais en veille** et ajoutez Bible en Main.
+4. Dans **Mon compte → Alarme d’étude**, choisissez l’heure et le message, activez puis enregistrez l’alarme.
+5. Touchez **Tester** et fermez immédiatement l’application. Une notification sonore française doit arriver cinq secondes plus tard.
+6. Montez le volume des notifications et désactivez **Ne pas déranger** pendant le test.
 
-## À savoir
-- L'application ouvre la version publiée de Bible en Main : une connexion internet est nécessaire pour la première ouverture et la connexion au compte.
-- Pensez à **publier** l'application dans Lovable avant : chaque mise à jour publiée apparaît automatiquement dans l'app Android, sans refaire l'.apk.
-- Pour changer l'icône : dans Android Studio, clic droit sur `res` → **New → Image Asset**, et choisir l'icône de Bible en Main.
+Les menus et boutons appartenant au système Android suivent la langue du téléphone. Seul un test sur votre Samsung peut confirmer le son, l’heure exacte et le comportement application fermée.
 
-## Mode hors ligne (partiel)
+## Leçons et chapitres bibliques sans internet ni application
 
-Les contenus publics et les versets déjà consultés peuvent être conservés sur l'appareil. Les pages privées et les données personnelles ne sont pas mises en mémoire hors ligne.
-Il faut une connexion pour : la première ouverture, se connecter au compte, enregistrer des réponses ou des notes, poser une question à l'IA, et chercher un nouveau verset.
-Le fonctionnement hors ligne complet des leçons après connexion doit encore être vérifié sur le téléphone. L'APK ne contient pas une Bible complète ni toutes les leçons préchargées.
-Important : publiez l'application avant de créer l'.apk. Ouvrez-la une fois avec internet pour que la mise en mémoire se fasse.
+- Dans **Leçons**, touchez **Préparer toutes les leçons hors ligne**, puis **Enregistrer toutes les leçons**. Le fichier HTML contient toutes les explications et questions.
+- Dans une leçon, **Télécharger cette leçon** crée un fichier pour cette leçon seulement.
+- Dans **Bible**, chargez un chapitre puis touchez **Télécharger ce chapitre hors ligne**.
+- Ouvrez les fichiers HTML depuis **Mes fichiers → Téléchargements**. Ils fonctionnent sans Bible en Main et sans connexion.
+- Une connexion est nécessaire pour préparer ou télécharger un fichier. Les réponses faites dans un fichier HTML ne sont pas synchronisées avec le compte.
 
-## Alarme quotidienne lorsque l'application est fermée
+## Créer soi-même l’APK avec Android Studio
 
-Créez un **nouvel APK** avec cette version du projet : le plugin de notifications ajoute lui-même l'autorisation `SCHEDULE_EXACT_ALARM` au projet Android. Publier seulement la version web ne suffit pas pour ajouter l'alarme native.
+1. Installez Node.js LTS, Git et Android Studio.
+2. Récupérez le projet depuis GitHub, puis exécutez `npm install`.
+3. Exécutez `npx cap sync android` puis `npx cap open android`. Pour un projet sans dossier Android, exécutez d’abord `npx cap add android`.
+4. Dans Android Studio, choisissez **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
+5. Cliquez sur **locate** pour trouver `app-debug.apk`.
 
-Sur le téléphone :
-1. Ouvrez **Mon compte → Alarme d'étude**.
-2. Choisissez l'heure et le message, activez l'alarme et enregistrez.
-3. Autorisez les **notifications** et les **alarmes exactes** lorsque Android le demande.
-4. Utilisez **Tester** : une notification sonore doit arriver cinq secondes plus tard, même si vous fermez l'application.
-
-Le réglage est propre à chaque appareil. Les alarmes exactes et leur fonctionnement application fermée doivent être vérifiés sur votre téléphone après reconstruction de l'APK.
+L’application Android ouvre la version publiée de Bible en Main. La première ouverture, la connexion, les nouvelles données, les réponses, les notes et l’IA nécessitent internet. Les fichiers HTML téléchargés restent lisibles hors ligne sans l’application.

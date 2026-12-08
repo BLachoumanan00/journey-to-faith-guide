@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import { pageMeta } from "@/lib/page-meta";
 import { VerseChip } from "@/components/VerseChip";
 import { LessonExplanation } from "@/components/LessonExplanation";
+import { LessonDownload } from "@/components/LessonDownloads";
 import { MentorConversation } from "@/components/MentorConversation";
 import { useMentorLinks } from "@/hooks/useMentorLinks";
 import { LessonAsk } from "@/components/LessonAsk";
@@ -122,6 +123,7 @@ function LessonPage() {
       </span>
       <h2 className="mt-2 font-serif text-3xl font-medium leading-tight">{lessonTitle(lesson, lang)}</h2>
       <p className="mt-4 text-base leading-relaxed text-clay">{lessonIntro(lesson, lang)}</p>
+      <div className="mt-5"><LessonDownload lesson={lesson} questions={qs} /></div>
 
       <LessonExplanation lesson={lesson} />
 

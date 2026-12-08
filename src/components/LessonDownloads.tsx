@@ -27,14 +27,14 @@ export function AllLessonsDownload({ lessons }: { lessons: Lesson[] }) {
   const { lang } = useLang();
   const fr = lang === "fr";
   const [pending, setPending] = useState(false);
-  const [prepared, setPrepared] = useState<Blob | null>(null);
+  const [prepared, setPrepared] = useState<{ blob: Blob; lang: "fr" | "en" } | null>(null);
   const filename = `bible-en-main-toutes-les-lecons-${lang}.html`;
 
   const prepare = async () => {
     setPending(true);
     try {
       const groups = await Promise.all(lessons.map((lesson) => fetchQuestions(lesson.id)));
-      setPrepared(lessonsBlob(lessons, groups.flat(), lang));
+      setPrepared({ blob: lessonsBlob(lessons, groups.flat(), lang), lang });
     } catch {
       toast.error(fr ? "Les leçons n’ont pas pu être préparées. Vérifiez votre connexion et réessayez." : "The lessons could not be prepared. Check your connection and try again.");
     } finally {
@@ -42,10 +42,10 @@ export function AllLessonsDownload({ lessons }: { lessons: Lesson[] }) {
     }
   };
 
-  if (prepared) {
+  if (prepared?.lang === lang) {
     return <div className="rounded-xl border border-ribbon/30 bg-card p-4">
       <p className="flex items-center gap-2 text-sm font-medium"><FileCheck2 className="size-4 text-ribbon" />{fr ? "Votre fichier hors ligne est prêt." : "Your offline file is ready."}</p>
-      <Button type="button" className="mt-3 w-full" onClick={() => void deliverFile(prepared, filename)}><Download />{fr ? "Enregistrer toutes les leçons" : "Save all lessons"}</Button>
+      <Button type="button" className="mt-3 w-full" onClick={() => void deliverFile(prepared.blob, filename)}><Download />{fr ? "Enregistrer toutes les leçons" : "Save all lessons"}</Button>
       <p className="mt-2 text-xs leading-relaxed text-clay">{fr ? "Ouvrez ensuite le fichier HTML depuis Téléchargements, sans l’application ni internet." : "Then open the HTML file from Downloads, without the app or internet."}</p>
     </div>;
   }
